@@ -173,7 +173,7 @@ public final class ValueExample {
 如果已配置，`Lombok` 会将 `val` 的任何用法标记为警告或错误。
 
 #### Small print
-查找有关 `@Value` 部分的文档：[@ToString]()，[@EqualsAndHashCode](https://github.com/codercuixin/lombok-translate/wiki/@EqualsAndHashCode)，[@AllArgsConstructor](https://github.com/codercuixin/lombok-translate/wiki/@NoArgsConstructor,-@RequiredArgsConstructor,-@AllArgsConstructor)，[@FieldDefaults](https://www.projectlombok.org/features/experimental/FieldDefaults) 和 [@Getter](https://github.com/codercuixin/lombok-translate/wiki/@Getter-and-@Setter)。
+查找有关 `@Value` 部分的文档：[@ToString](https://github.com/codercuixin/lombok-translate/wiki/@ToString)，[@EqualsAndHashCode](https://github.com/codercuixin/lombok-translate/wiki/@EqualsAndHashCode)，[@AllArgsConstructor](https://github.com/codercuixin/lombok-translate/wiki/@NoArgsConstructor,-@RequiredArgsConstructor,-@AllArgsConstructor)，[@FieldDefaults](https://www.projectlombok.org/features/experimental/FieldDefaults) 和 [@Getter](https://github.com/codercuixin/lombok-translate/wiki/@Getter-and-@Setter)。
 
 对于具有泛型的类，使用静态方法作为构造函数是有用的，因为通过静态方法推断泛型参数在 java6 中奏效， 这样避免了必须使用菱形运算符。虽然你可以通过应用显式的`@AllArgsConstructor(staticConstructor="of")` 注解强制执行此操作，但还有
 `@Value(staticConstructor="of")` 功能可供选择，它将使生成所有参数的构造函数成为私有的，并生成一个公有静态的名为 `of` 的方法（该方法是私有构造函数的包装器）。
