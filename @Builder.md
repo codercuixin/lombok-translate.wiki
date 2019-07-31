@@ -33,7 +33,7 @@
 * 在包含目标的类中：`builde()` 方法，它创建构建器的新实例。
 如果上述列出的要生成的元素（忽略参数个数并仅查看名称）已经存在，则将以静默方式跳过每个元素。这包括构建器本身：如果该类已经存在，则lombok将简单地开始在此已存在的类中注入字段和方法，当然除非要注入的字段/方法已经存在。你不可以在构建器类上放置任何其他方法（或构造函数）生成lombok注释;例如，你不能将 `@EqualsAndHashCode` 放在构建器类上。
 `@Builder` 可以为集合参数/字段生成所谓的“singular”方法。这些采用1个元素而不是整个列表，并将该元素添加到列表中。例如：
- `Person.builder().job("Mythbusters").job("Unchained Reaction").build();`  将导致 `List<String> jobs` 字段中包含2个字符串。要获得此行为，需要使用`@Singular`注释此字段/参数。该功能[有自己的文档]()。
+ `Person.builder().job("Mythbusters").job("Unchained Reaction").build();`  将导致 `List<String> jobs` 字段中包含2个字符串。要获得此行为，需要使用`@Singular`注释此字段/参数。该功能[有自己的文档](https://github.com/codercuixin/lombok-translate/wiki/@Builder#singular)。
 
 既然“method”模式已经清楚了，那么在构造函数上放置一个`@Builder` 注释的功能也是类似的。实际上，构造函数只是具有特殊语法来调用它们的静态方法：它们的“返回类型”是它们构造的类，它们的类型参数与类本身的类型参数相同。
 
