@@ -55,8 +55,8 @@ public class GetterLazyExample {
 ```
 #### 支持的配置键
 `lombok.getter.lazy.flagUsage` = [ `warning` | `error` ]（默认：未设置）
-如果已配置，Lombok会将 `
-@Getter(lazy=true)`  的任何用法标记为警告或错误。
+
+如果已配置，Lombok会将 `@Getter(lazy=true)`  的任何用法标记为警告或错误。
 
 
 #### Small Print
