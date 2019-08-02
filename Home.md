@@ -5,7 +5,9 @@ Welcome to the lombok-translate wiki!
 
  终于! 无忧无虑的 final 局部变量。
 
-> [var](https://github.com/codercuixin/lombok-translate/wiki/var) 可变！类型可变的局部变量
+> [var](https://github.com/codercuixin/lombok-translate/wiki/var) 
+
+可变！类型可变的局部变量
 
 > [@NonNull](https://github.com/codercuixin/lombok-translate/wiki/@NonNull) 
 
@@ -16,9 +18,11 @@ Welcome to the lombok-translate wiki!
 再也不用写 `public int getFoo() {return foo;}`了。
 
 > [ToString](https://github.com/codercuixin/lombok-translate/wiki/%40ToString/_edit)
+
 没必要启动debugger来查看你的字段：让 lombok来为你生成一个 `ToString` 方法吧！
 
 > [@EqualsAndHashCode](https://github.com/codercuixin/lombok-translate/wiki/@EqualsAndHashCode)
+
 让相等变得简单: 从你对象的字段中生成 `hashCode` 和 `equals` 的实现
 
 > [@NoArgsConstructor, @RequiredArgsConstructor and @AllArgsConstructor](https://github.com/codercuixin/lombok-translate/wiki/@NoArgsConstructor,-@RequiredArgsConstructor,-@AllArgsConstructor)
@@ -54,6 +58,7 @@ Welcome to the lombok-translate wiki!
  Captain's Log, stardate 24435.7: "What was that line again?"
 
 > [experimental](https://www.projectlombok.org/features/experimental/all)
+
   Head to the lab: The new stuff we're working on.
 
 
