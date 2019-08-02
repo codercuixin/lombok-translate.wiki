@@ -1,4 +1,5 @@
-#### Finally! Hassle-free final local variables.
+## val
+#### 终于! 无忧无虑的 final 局部变量。
 
 `val`是在lombok 0.10中引入的。
 #### 概览
