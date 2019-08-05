@@ -68,3 +68,21 @@ public class ValExample {
 对于复合类型，推断出最常见的超类，而不是任何共享接口。 例如，`bool ? new HashSet() : new ArrayList()`是一个带有复合类型的表达式：结果既是`AbstractCollection`又是`Serializable`。 推断的类型将是AbstractCollection，因为它是一个类，而Serializable是一个接口。
 
 在模糊的情况下，例如当初始化表达式为`null`时，推断出`java.lang.Object`。
+
+## 下面是补充内容
+#### 如何使用配置键
+在package下建立lombok.config文件，比如[val package](https://github.com/codercuixin/lombok-translate/blob/master/src/main/java/val/lombok.config)。
+此时配置值为 `lombok.val.flagUsage = warning`，
+在编译时看到下图的警告
+
+![lombok-flag-warnin](https://github.com/codercuixin/lombok-translate/blob/master/img/lombok-config/lombok-flag-warning.png)。
+
+此时假如我们把值改为 `lombok.val.flagUsage = error`, （**注意用IDEA等工具时，要删除target下面编译好的类，此配置才生效**），
+在编译时会报下图中的错误
+
+![lombok-flag-erro](https://github.com/codercuixin/lombok-translate/blob/master/img/lombok-config/lombok-flag-error.png)
+
+
+
+
+
