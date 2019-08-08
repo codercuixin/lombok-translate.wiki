@@ -140,3 +140,6 @@ Lombok会将任何这些注解从字段复制到setter参数和getter方法。�
 使用 `AccessLevel.NONE` 访问级别根本不生成任何内容。它仅在与 `@Data` 或类范围的 `@Getter` 或 `@Setter` 结合使用时才有用。
 
 `@Getter` 也可用于枚举。`@Setter` 不能用于枚举，不是出于技术原因，而是出于务实的原因：在枚举上的Setters是一个非常糟糕的主意。
+
+## 附加部分
+我的代码里面附加了对于常用的配置的使用示例，参见[代码](https://github.com/codercuixin/lombok-translate/tree/master/src/main/java/gettersetter)
