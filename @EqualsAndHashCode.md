@@ -1,7 +1,7 @@
 ## @EqualsAndHashCode
 
 #### 让相等变得简单: 从你对象的字段中生成 `hashCode` 和 `equals` 的实现
-任何类定义都可以用 `@EqualsAndHashCode` 注释，让lombok生成 `equals(Object other)` 和 `hashCode()` 方法的实现。默认情况下，它将使用所有非静态，非瞬时的字段，但你可以通过使用 `@EqualsAndHashCode.Include` 或 `@EqualsAndHashCode.Exclude` 标记类型成员来修改使用哪些字段（甚至指定要使用各种方法的输出）。或者，你可以通过使用   `@EqualsAndHashCode.Include` 并使用 `@EqualsAndHashCode(nlyExplicitlyIncluded = true)` 标记它们来准确指定您希望使用的字段或方法。
+任何类定义都可以用 `@EqualsAndHashCode` 注释，让lombok生成 `equals(Object other)` 和 `hashCode()` 方法的实现。默认情况下，它将使用所有非静态，非瞬时的字段，但你可以通过使用 `@EqualsAndHashCode.Include` 或 `@EqualsAndHashCode.Exclude` 标记类型成员来修改使用哪些字段（甚至指定要使用各种方法的输出）。或者，你可以通过使用   `@EqualsAndHashCode.Include` 并使用 `@EqualsAndHashCode(onlyExplicitlyIncluded = true)` 标记它们来准确指定你希望使用的字段或方法。
 
 如果将 `@EqualsAndHashCode` 应用于继承自其他类的类，则此功能会变得有点棘手。通常，为这些类自动生成 `equals` 和 `hashCode` 方法是个坏主意，因为超类也定义了一些字段，这些字段也需要 `equals`/`hashCode` 代码，但不会生成此代码。通过将 `callSuper` 设置为true，你可以在生成的方法中包含超类的 `equals` 和 `hashCode` 方法。对于 `hashCode`，`super.hashCode()` 的结果包含在哈希算法中。对于 `equals`，如果父类实现认为它不等于传入的对象，则生成的方法将返回false。请注意，并非所有 `equals` 实现都能正确处理这种情况。但是，lombok生成的 `equals` 实现 **可以** 正确处理这种情况，因此如果你的超类也有一个lombok生成的equals方法，你可以安全地调用你的超类 equals。如果你有一个明确的超类，那么你必须为callSuper指定值来确认你已经考虑过超类了，否则做会导致警告。
 
