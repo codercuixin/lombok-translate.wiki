@@ -112,3 +112,6 @@ public class ToStringExample {
 
 
 `@ToString` 也可用于枚举定义。
+
+## 附加部分
+我增加了一些示例，详见[代码](https://github.com/codercuixin/lombok-translate/tree/master/src/main/java/tostring)
