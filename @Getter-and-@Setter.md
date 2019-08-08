@@ -15,7 +15,7 @@
 
 要在生成的方法上添加注解，可以使用 `onMethod=@__({@AnnotationsHere});` 要将注解放在生成的setter方法的唯一参数上，可以使用`onParam=@__({@AnnotationsHere})`。但要小心！这是一个实验性功能。有关更多详细信息，请参阅有关[onX](https://projectlombok.org/features/experimental/onX)功能的文档。
 
-lombok v1.12.0中的新功能：现在将字段上的 javadoc 复制到生成的 getter 和 setter。通常，所有文本都被复制，`@return` 被移动到getter，而 `@param` 被移动到 setter。已移动表示：从字段的javadoc中删除。也可以为每个     getter/setter 定义唯一的文本。为此，您可以创建名为  `GETTER` 和/或 `SETTER` 的“section”。一个section是你的javadoc一行中包含2个或更多短划线，然后是文本`GETTER`或`SETTER`，后面跟着2个或更多的短划线，行上没有其他内容。如果使用section，则不再执行 `@return` 和 `@param` 部分的移动（将 `@return` 或 `@param` 行移动到指定的section中）。
+lombok v1.12.0中的新功能：现在将字段上的 javadoc 复制到生成的 getter 和 setter。通常，所有文本都被复制，`@return` 被移动到getter，而 `@param` 被移动到 setter。已移动表示：从字段的javadoc中删除。也可以为每个     getter/setter 定义唯一的文本。为此，你可以创建名为  `GETTER` 和/或 `SETTER` 的“section”。一个section是你的javadoc一行中包含2个或更多短划线，然后是文本`GETTER`或`SETTER`，后面跟着2个或更多的短划线，行上没有其他内容。如果使用section，则不再执行 `@return` 和 `@param` 部分的移动（将 `@return` 或 `@param` 行移动到指定的section中）。
 
 #### With Lombok
 ```java
