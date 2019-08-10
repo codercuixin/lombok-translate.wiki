@@ -1,8 +1,8 @@
 ## @NoArgsConstructor, @RequiredArgsConstructor, @AllArgsConstructor
-按需生成构造函数: 生成不带参数的， 每个 final/non-null 字段一个参数的，一个字段一个参数的构造函数。
+按需生成构造函数: 生成不带参数的， 每个 final/non-null 字段一个参数的，或一个字段一个参数的构造函数。
 
 #### 概览
-这组3个注释生成一个构造函数，该构造函数将接受某些字段的参数值，并简单地将参数值分配给该字段。
+这组3个注释生成一个构造函数，该构造函数将接受某些字段的参数值，并简单地将参数值赋值给该字段。
 
 `@NoArgsConstructor`  将生成一个没有参数的构造函数。如果这是不可能的（因为final字段未初始化），将导致编译器错误，除非使用 `@NoArgsConstructor(force = true)`，然后使用 ` 0` / `false` / `null` 初始化所有 `final` 字段。对于具有约束的字段，例如 `@NonNull` 字段，不会生成任何检查，因此请注意，在稍后正确初始化这些字段之前，通常不会满足这些约束。某些java构造（例如 hibernate 和 Service Provider Interface ）需要 no-args 构造函数。此注释主要与 `@Data`或其他生成构造函数的构造函数组合使用。
 
