@@ -3,7 +3,7 @@
 
 `@Data`  是一个方便的快捷方式注解，它将 `@ToString`，`@ EqualsAndHashCode`，`@Getter` / `@Setter` 和`@RequiredArgsConstructor` 的特性捆绑在一起：换句话说，`@Data` 生成通常与简单POJO相关的所有样板（普通旧Java对象） ）和bean：所有字段的 getter ，所有非 final 字段的 setter ，以及涉及类字段的相应 `toString`，`equals` 和`hashCode` 实现，以及初始化所有final字段的构造函数，以及所有非 final 字段没有使用 `@NonNull` 标记的初始化程序，以确保该字段永远不为空。
 
-`@Data` 就像在类上隐含 `@Getter`，`@Setter`，`@ ToTtring`，`@EqualsAndHashCode` 和 `@RequiredArgsConstructor` 注解一样（除非已经存在任何显式编写的构造函数，否则不会生成构造函数）。但是，无法使用 `@Data` 设置这些注解的参数（例如 `callSuper` ，`includeFieldNames` 和 `exclude`）。如果你需要为这些参数中的任何一个设置非默认值，只需显式添加这些注解; `@Data` 非常聪明，可以遵循这些注释。
+`@Data` 就像在类上隐含 `@Getter`，`@Setter`，`@ ToTtring`，`@EqualsAndHashCode` 和 `@RequiredArgsConstructor` 注解一样（除非已经存在任何显式编写的构造函数，否则会生成构造函数）。但是，无法使用 `@Data` 设置这些注解的参数（例如 `callSuper` ，`includeFieldNames` 和 `exclude`）。如果你需要为这些参数中的任何一个设置非默认值，只需显式添加这些注解; `@Data` 非常聪明，可以遵循这些注释。
 
 所有生成的 getter 和 setter 都将是 `public` 的。要覆盖访问级别，请使用显式的 `@Setter` 和/或 `@Getter` 注解对字段或类进行注释。你还可以使用此注解（通过将其与 `AccessLevel.NONE` 组合）来完全禁止生成 getter 和/或 setter。
 
@@ -11,7 +11,7 @@
 
 如果类已经包含与通常生成的方法具有相同名称和参数个数的方法，则不会生成该方法，也不会发出警告或错误。例如，如果你已经有一个签名为 `equals(AnyType param)` 的方法，则不会生成 `equals` 方法，即使从技术上讲，由于具有不同的参数类型，它可能是完全不同的方法。同样的规则适用于构造函数（任何显式构造函数都会阻止 `@Data` 生成一个），以及`toString` ，`equals` 和所有 getter 和 setter 。你可以使用  `@lombok.experimental.Tolerate` 标记任何构造函数或方法，以将它们隐藏在lombok中。
 
-@Data可以很好地处理字段的泛型参数。为了在为具有泛型的类构造对象时减少样板代码，可以使用 `staticConstructor` 参数来生成私有构造函数，以及返回新实例的静态方法。这样，javac将推断变量名称。因此，通过这样声明：
+`@Data` 可以很好地处理字段的泛型参数。为了在为具有泛型的类构造对象时减少样板代码，可以使用 `staticConstructor` 参数来生成私有构造函数，以及返回新实例的静态方法。这样，javac将推断变量名称。因此，通过这样声明：
  `@Data(staticConstructor="of") class Foo<T> { private T x;}`  你可以通过写 `Foo.of(5)` 来创建Foo的新实例 ;而不必写：` new Foo<Integer>(5);.`
  
  #### With Lombok
