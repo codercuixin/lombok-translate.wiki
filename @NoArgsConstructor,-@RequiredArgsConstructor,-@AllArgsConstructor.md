@@ -97,3 +97,6 @@ Lombok会将任何这些注解从字段复制到构造函数参数，setter 参�
 各种众所周知的关于空值的注释会导致插入空值检查，并将其复制到参数中。有关详细信息，请参阅 [Getter/ Setter](https://github.com/codercuixin/lombok-translate/wiki/@Getter-and-@Setter) 文档的small print.
 
 当 `@Data`，`@Value` 或任何其他 lombok注解生成构造函数时，不会触发 `flagUsage` 配置键。
+
+## 附加部分
+添加了一些示例代码，对 Constructor 相关的用法进行了说明， [代码地址](https://github.com/codercuixin/lombok-translate/tree/master/src/main/java/constructor)
