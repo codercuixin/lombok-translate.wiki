@@ -31,6 +31,7 @@
 * 在构建器中：一个 `build()` 方法，它调用方法，传入每个字段。它返回与目标返回的相同类型。
 * 在构建器中：一个合理的 `toString()` 实现。
 * 在包含目标的类中：`builde()` 方法，它创建构建器的新实例。
+
 如果上述列出的要生成的元素（忽略参数个数并仅查看名称）已经存在，则将以静默方式跳过每个元素。这包括构建器本身：如果该类已经存在，则lombok将简单地开始在此已存在的类中注入字段和方法，当然除非要注入的字段/方法已经存在。你不可以在构建器类上放置任何其他方法（或构造函数）生成lombok注释;例如，你不能将 `@EqualsAndHashCode` 放在构建器类上。
 `@Builder` 可以为集合参数/字段生成所谓的“singular”方法。这些采用1个元素而不是整个列表，并将该元素添加到列表中。例如：
  `Person.builder().job("Mythbusters").job("Unchained Reaction").build();`  将导致 `List<String> jobs` 字段中包含2个字符串。要获得此行为，需要使用`@Singular`注释此字段/参数。该功能[有自己的文档](https://github.com/codercuixin/lombok-translate/wiki/@Builder#singular)。
@@ -40,7 +41,7 @@
 最后，将` Builder` 用于类就好像你将
 `@AllArgsConstructor(access = AccessLevel.PACKAGE)`添加到类中并将 `@Builder` 注释应用于此all-args构造函数。这仅适用于您自己没有编写任何显式构造函数的情况。如果您确实有一个显式构造函数，请将 `@Builder` 注解放在构造函数上而不是类上。
 
-如果使用` @Builder` 生成构建器来生成自己类的实例（除非将 `@Builder` 添加到不返回自己类型的方法中，否则总是如此），您可以使用 `@Builder(toBuilder = true)` 来生成你的类中的一个叫`toBuilder()`的实例方法； 它会创建一个以该实例的所有值开头的新构建器。你可以将 `@Builder.ObtainVia` 注解放在参数（如果是构造函数或方法）或字段（如果在 `@Builder`  的类型）上，以指示获取该字段值/参数值的实例替代手段。例如，您可以指定要调用的方法：`@Builder.ObtainVia(method = "calculateFoo")`。
+如果使用` @Builder` 生成构建器来生成自己类的实例（除非将 `@Builder` 添加到不返回自己类型的方法中，否则总是如此），你可以使用 `@Builder(toBuilder = true)` 来生成你的类中的一个叫`toBuilder()`的实例方法； 它会创建一个以该实例的所有值开头的新构建器。你可以将 `@Builder.ObtainVia` 注解放在参数（如果是构造函数或方法）或字段（如果在 `@Builder`  的类型）上，以指示获取该字段值/参数值的实例替代手段。例如，你可以指定要调用的方法：`@Builder.ObtainVia(method = "calculateFoo")`。
 
 构建器类的名称是` FoobarBuilder`，其中Foobar是目标返回类型的简化，标题形式 - 即构造函数和类型上 `@Builder` 类型的名称，以及给在方法上的 `@Builder`  的返回类型的名称。 例如，如果将 `@Builder` 应用于名为`com.yoyodyne.FancyList<T>` 的类，则构建器名称将为 `
 FancyListBuilder<T>`。如果将 `@Builder` 应用于返回 `void` 的方法，则构建器将命名为 `VoidBuilder`。
