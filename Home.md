@@ -3,7 +3,7 @@ Welcome to the lombok-translate wiki!
 
 > [val](https://github.com/codercuixin/lombok-translate/wiki/val)
 
- 终于! 无忧无虑的 final 局部变量。
+ 终于! 无忧无虑的 final 局部变量。 :v:
 
 > [var](https://github.com/codercuixin/lombok-translate/wiki/var) 
 
@@ -43,7 +43,7 @@ Welcome to the lombok-translate wiki!
 
 > [@SneakyThrows](https://github.com/codercuixin/lombok-translate/wiki/@SneakyThrows)
 
- 大胆抛出以前没有人抛出的已检查异常！
+ 大胆抛出以前没有人抛出的已检查异常！:eyes:
 
 > [@Synchronized](https://github.com/codercuixin/lombok-translate/wiki/@Synchronized)
 
@@ -55,7 +55,7 @@ Welcome to the lombok-translate wiki!
 
 > [@Log](https://github.com/codercuixin/lombok-translate/wiki/@Log-(and-friends))
 
- Captain's Log, stardate 24435.7: "What was that line again?"
+ Captain's Log, stardate 24435.7: "What was that line again?" 
 
 > [experimental](https://www.projectlombok.org/features/experimental/all)
 
